@@ -11,6 +11,7 @@ import { financialYearOf, formatDate, todayISO } from "@/lib/format";
 import { settingsSchema, type SettingsInput } from "@/lib/schemas";
 import { useFinance } from "@/providers/finance-provider";
 import { IS_PAGES } from "@/lib/env";
+import { BankSyncCard } from "@/components/bank-sync";
 import { useToast } from "@/providers/toast-provider";
 
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -115,6 +116,10 @@ export default function SettingsPage() {
           <Button type="submit" variant="primary" loading={isSubmitting} disabled={!isDirty}>Save settings</Button>
         </div>
       </form>
+
+      <div className="mt-4">
+        <BankSyncCard />
+      </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         <Card id="data" className="scroll-mt-24">

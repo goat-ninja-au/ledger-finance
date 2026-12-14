@@ -79,6 +79,7 @@ export const subscriptionSchema = z.object({
 export type SubscriptionInput = z.infer<typeof subscriptionSchema>;
 
 export const settingsSchema = z.object({
+  bank: z.object({ basiqUserId: z.string().nullable(), connectedAt: z.string().nullable(), lastSync: z.string().nullable() }).optional(),
   currency: z.string().length(3),
   dateFormat: z.enum(["dd/MM/yyyy", "d MMM yyyy", "yyyy-MM-dd"]),
   theme: z.enum(["dark", "light"]),

@@ -12,6 +12,7 @@ import { financialYearOf, formatMoney, todayISO } from "@/lib/format";
 import type { Transaction } from "@/lib/types";
 import { useFinance } from "@/providers/finance-provider";
 import { useToast } from "@/providers/toast-provider";
+import { BankSyncButton } from "@/components/bank-sync";
 
 type SortKey = "date" | "amount" | "description" | "category";
 const PAGE_SIZE = 25;
@@ -145,6 +146,7 @@ export default function TransactionsPage() {
         actions={
           <>
             <input ref={fileRef} type="file" accept=".csv,text/csv" className="sr-only" aria-label="Import CSV file" onChange={(e) => onFile(e.target.files?.[0])} />
+            <BankSyncButton />
             <Button icon={FileUp} onClick={() => fileRef.current?.click()}>Import CSV</Button>
             <Button icon={Download} onClick={exportCsv}>Export</Button>
             <Button variant="primary" icon={Plus} onClick={() => { setEditing(null); setFormOpen(true); }}>Add transaction</Button>

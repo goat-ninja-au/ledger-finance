@@ -67,6 +67,28 @@ Add `ANTHROPIC_API_KEY` to `.env.local` and restart.
 
 ---
 
+## Bank sync (CommBank and other Australian banks)
+
+Ledger can import transactions and account balances through **Basiq**, an accredited open banking (Consumer Data Right) provider. You log in on your bank's own consent screen, so Ledger never sees your banking password. Access is read-only and can be revoked.
+
+**Set up (full app only, as it needs a server to keep the key secret):**
+1. Create a Basiq account and an API key in the Basiq dashboard. The sandbox is free and comes with a test bank called **Hooli**.
+2. Add `BASIQ_API_KEY=...` to `.env.local` and restart `npm run dev`.
+3. Go to **Settings → Bank connection → Connect bank**, approve sharing on the bank's page, then press **Sync now**. After that, a **Sync bank** button also appears on Transactions.
+4. To use real banks (e.g. CommBank) instead of the sandbox, your Basiq account must be switched to live. Contact Basiq for that.
+
+**How it works**
+- Only *posted* transactions are imported. Pending ones are skipped until they settle.
+- Each imported transaction keeps the bank's id, so syncing again never creates duplicates.
+- Categories are picked automatically (Woolworths → Groceries, Ampol → Fuel, salary → Salary & wages, …) and you can change any of them.
+- Bank accounts appear on **Net Worth**: everyday and savings accounts as assets, credit cards, loans and mortgages as debts. Only the last 4 digits of account numbers are kept.
+- **Disconnect** deletes the Basiq user, which removes access to your bank data. Transactions you've already imported stay.
+
+**Security model**
+- `BASIQ_API_KEY` is only read by the server routes in `src/app/api/bank/`.
+- With Supabase accounts, the link between your Ledger account and your Basiq user is stored server-side in `bank_links` (run `supabase/migrations/0002_bank_sync.sql`). Users can read their own link but can't change it, so nobody can point the server at someone else's data. This mode needs `SUPABASE_SERVICE_ROLE_KEY` on the server.
+- Without accounts (local mode), bank sync is meant for one person on their own computer. It's on in `npm run dev`. For a private production deployment, set `ALLOW_LOCAL_BANK_SYNC=true`. Never do this on a public site without accounts.
+
 ## Features
 
 - **Overview:** net worth, assets, liabilities, monthly income/expenses, net cash flow and savings rate. Interactive charts (net worth history, income vs expenses, spending by category, monthly savings, asset allocation) with 3M / 6M / 12M / FY / All ranges, plus recent activity.

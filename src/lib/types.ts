@@ -17,6 +17,8 @@ export interface Transaction {
   account: string;
   notes: string;
   gst: GstTreatment;
+  /** Bank's own transaction id when imported by bank sync (used to skip duplicates). */
+  externalId?: string;
 }
 
 export interface Budget {
@@ -69,6 +71,8 @@ export interface BalanceItem {
   category: string;
   balance: number; // always positive
   notes: string;
+  /** Bank account id when kept up to date by bank sync. */
+  externalId?: string;
 }
 
 export interface NetWorthSnapshot {
@@ -111,6 +115,14 @@ export interface Settings {
     showRecent: boolean;
   };
   isDemo: boolean;
+  bank?: BankLinkSettings;
+}
+
+export interface BankLinkSettings {
+  /** Basiq user id — only stored client-side in local mode (single user). */
+  basiqUserId: string | null;
+  connectedAt: string | null;
+  lastSync: string | null;
 }
 
 export interface FinanceData {

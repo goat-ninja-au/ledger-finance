@@ -49,6 +49,7 @@ export function TransactionRow({
           <span className="text-muted">{t.category}</span>
           {TAX_RELATED.has(t.category) && <Badge tone="accent">Tax</Badge>}
           {t.gst === "gst" && <Badge>GST</Badge>}
+          {t.externalId && <Badge>Bank</Badge>}
         </div>
       </td>
       {showAccount && <td className="hidden px-3 py-3 text-muted xl:table-cell">{t.account}</td>}
