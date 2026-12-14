@@ -1,10 +1,12 @@
-// Builds the hosted single-page version of Ledger into dist-artifact/.
-//   node artifact/build.mjs
+// Builds the static single-page version of Ledger.
+//   node artifact/build.mjs            -> dist-artifact/ (Claude artifact)
+//   node artifact/build.mjs pages      -> dist-pages/    (GitHub Pages)
 import { build } from "esbuild";
 import { execSync } from "node:child_process";
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 
-const out = "dist-artifact";
+const target = process.argv[2] === "pages" ? "pages" : "artifact";
+const out = target === "pages" ? "dist-pages" : "dist-artifact";
 mkdirSync(out, { recursive: true });
 
 await build({
@@ -23,7 +25,7 @@ await build({
   },
   define: {
     "process.env.NODE_ENV": '"production"',
-    "process.env.NEXT_PUBLIC_ARTIFACT": '"1"',
+    "process.env.NEXT_PUBLIC_BUILD_TARGET": JSON.stringify(target),
     "process.env.NEXT_PUBLIC_SUPABASE_URL": '""',
     "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": '""',
   },
@@ -33,4 +35,5 @@ await build({
 
 execSync(`npx @tailwindcss/cli -i src/app/globals.css -o ${out}/app.css --minify`, { stdio: "inherit" });
 copyFileSync("artifact/index.html", `${out}/index.html`);
+if (target === "pages") writeFileSync(`${out}/.nojekyll`, "");
 console.log("Built", out);

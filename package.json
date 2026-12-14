@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "build:artifact": "node artifact/build.mjs"
+    "build:artifact": "node artifact/build.mjs",
+    "build:pages": "node artifact/build.mjs pages"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.15",

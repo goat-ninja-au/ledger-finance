@@ -17,7 +17,7 @@ import {
 } from "@/lib/finance";
 import { addMonths, formatDate, formatMoney, monthKey, toISO } from "@/lib/format";
 import { useFinance } from "@/providers/finance-provider";
-import { IS_ARTIFACT } from "@/lib/env";
+import { IS_ARTIFACT, IS_PAGES } from "@/lib/env";
 import { claudeUse } from "@/lib/claude-runtime";
 import { ASSISTANT_SYSTEM_PROMPT, buildFinancialContext } from "@/lib/ai-context";
 
@@ -56,6 +56,10 @@ export default function AssistantPage() {
         sampleRef.current = sm;
         setStatus(sm ? "ready" : "missing");
       });
+      return;
+    }
+    if (IS_PAGES) {
+      setStatus("missing");
       return;
     }
     fetch("/api/assistant")
@@ -230,6 +234,15 @@ function RichText({ text }: { text: string }) {
 }
 
 function SetupMessage({ failed }: { failed: boolean }) {
+  if (IS_PAGES) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+        <span className="grid size-12 place-items-center rounded-2xl bg-warning-soft text-warning"><KeyRound className="size-5" aria-hidden /></span>
+        <h2 className="mt-4 font-medium">AI chat isn't part of the free web version</h2>
+        <p className="mt-1 max-w-md text-sm text-muted">It needs a server to keep the Claude API key secret. Run the full app with an API key (see the README on GitHub) to use it. The quick facts panel works here.</p>
+      </div>
+    );
+  }
   if (IS_ARTIFACT) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">

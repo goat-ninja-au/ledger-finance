@@ -10,6 +10,7 @@ import { downloadFile } from "@/lib/csv";
 import { financialYearOf, formatDate, todayISO } from "@/lib/format";
 import { settingsSchema, type SettingsInput } from "@/lib/schemas";
 import { useFinance } from "@/providers/finance-provider";
+import { IS_PAGES } from "@/lib/env";
 import { useToast } from "@/providers/toast-provider";
 
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -149,7 +150,7 @@ export default function SettingsPage() {
             ) : mode === "artifact" ? (
               <p className="text-muted">{cloud ? "Your records are stored privately under your Claude account — only you can see them, not even the page's owner." : "Demo data stays in this browser. Your own records, once you start them, are stored privately under your Claude account."}</p>
             ) : (
-              <p className="text-muted">Running without an account. Add your Supabase URL and anon key to <code className="rounded bg-surface-3 px-1 text-xs text-fg">.env.local</code> to enable sign-in and sync — see the README.</p>
+              <p className="text-muted">{IS_PAGES ? "This is the free web version: there are no accounts, and everything you enter stays in this browser on this device. Nothing is sent to a server." : <>Running without an account. Add your Supabase URL and anon key to <code className="rounded bg-surface-3 px-1 text-xs text-fg">.env.local</code> to enable sign-in and sync — see the README.</>}</p>
             )}
             <p className="flex items-start gap-2 text-muted">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />

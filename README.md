@@ -1,5 +1,7 @@
 # Ledger — Personal Finance Dashboard
 
+**Live (free web version):** https://goat-ninja-au.github.io/ledger-finance/
+
 A premium, private personal finance dashboard built for Australians. It covers transactions, budgets, savings goals, investments, net worth (including super and HECS-HELP), subscriptions and a Claude-powered AI assistant.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (auth + Postgres + RLS) · Recharts · Lucide · React Hook Form + Zod
@@ -113,6 +115,17 @@ supabase/migrations/  # schema + RLS
 - CSV export and backups use the artifact `downloads` capability.
 - The AI assistant asks Claude through the `sample` capability, so no API key is needed.
 - It can be installed as a desktop app from the Claude desktop app.
+
+## Free web version (GitHub Pages)
+
+`npm run build:pages` builds the same pages as a static site in `dist-pages/` and publishes it from the `gh-pages` branch. It runs entirely in the browser: no accounts, data saved in that browser (download backups from Settings), and real CSV/backup downloads. The AI assistant needs a server to keep the API key secret, so on Pages it shows the calculated Quick facts panel instead.
+
+To update the live site after changing code:
+```bash
+npm run build:pages
+cd dist-pages && git init -b gh-pages && git add -A && git commit -m "Deploy" \
+  && git push -f https://github.com/goat-ninja-au/ledger-finance gh-pages
+```
 
 ## Scripts
 

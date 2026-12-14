@@ -24,7 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { IS_ARTIFACT } from "@/lib/env";
+import { IS_ARTIFACT, IS_PAGES } from "@/lib/env";
 import { claudeUse } from "@/lib/claude-runtime";
 import { useFinance } from "@/providers/finance-provider";
 import { Button, Skeleton } from "@/components/ui";
@@ -149,7 +149,7 @@ function AccountFooter({ collapsed }: { collapsed?: boolean }) {
               <FlaskConical className="size-3.5 text-warning" aria-hidden /> Local mode
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-muted">
-              {IS_ARTIFACT ? "Saved in this browser only. Open on claude.ai while signed in to sync." : "Data is saved in this browser only. Connect Supabase to sync."}
+              {IS_PAGES ? "Your data is saved in this browser only. Download a backup in Settings." : IS_ARTIFACT ? "Saved in this browser only. Open on claude.ai while signed in to sync." : "Data is saved in this browser only. Connect Supabase to sync."}
             </p>
           </>
         )}
